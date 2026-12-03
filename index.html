@@ -46,7 +46,7 @@ function toast(s){const el=document.getElementById('toastRoot');el.innerHTML=`<d
 function go(p){active=p;render()}
 function nav(){return `<header class="topbar"><div class="brand"><div class="logo">🌿</div><span>Plant Health Analytics</span></div><nav class="nav"><button class="${active==='home'?'active':''}" onclick="go('home')">Home</button><button onclick="go('scanner')">AI Scanner</button><button onclick="go('products')">Products</button><button onclick="go('community')">Community</button></nav><div class="row">${currentUser?`<button class="secondary" onclick="go('${currentUser.role==='admin'?'admin':'dashboard'}')">${currentUser.role==='admin'?'Admin Panel':'Dashboard'}</button><button class="linkbtn" onclick="logout()">Logout</button>`:`<button class="linkbtn" onclick="go('login')">Login</button><button class="primary" onclick="go('register')">Get Started</button>`}</div></header>`}
 function footer(){return `<footer class="footer"><strong>🌱 AI-Powered Plant Health Analytics Engine</strong><p>Smart farming starts with healthy plants. This is an academic prototype. AI predictions are limited to the model's trained classes and should be confirmed by an agricultural expert.</p><span class="small">© 2026 Plant Health Analytics · Academic prototype</span></footer>`}
- function home(){return `<section class="hero"><div class="hero-inner"><span class="eyebrow">🌱 SMART AGRICULTURE PLATFORM</span><h1>Healthy Plants.<br>Smarter Farming.</h1><p>Explore a digital farming assistant that demonstrates plant health scanning, crop care guidance and agricultural product management in one place.</p><div class="hero-actions"><button class="primary" onclick="go('scanner')">Start Plant Scan →</button><button class="secondary" onclick="go('products')">Explore Products</button></div></div></section><main class="container"><div class="section-head"><div><h2>Everything a farmer needs</h2><p>Simple tools designed to support better farming decisions.</p></div></div><div class="grid"><div class="card"><div class="feature-icon">📷</div><h3>Plant Health Scanner</h3><p>Upload a crop image and explore an AI-assisted plant image classification and crop-care guidance.</p><button class="linkbtn" onclick="go('scanner')">Try scanner →</button></div><div class="card"><div class="feature-icon">🧑‍🌾</div><h3>Farmer Dashboard</h3><p>View scan history, plant health activity and a personalized farmer workspace.</p><button class="linkbtn" onclick="requireLogin('dashboard')">Open dashboard →</button></div><div class="card"><div class="feature-icon">🛒</div><h3>Agri Product Store</h3><p>Browse demonstration listings and add products to your local shopping cart.</p><button class="linkbtn" onclick="go('products')">Browse products →</button></div></div><div class="section-head"><div><h2>How it works</h2><p>A simple four-step demonstration.</p></div></div><div class="grid"><div class="card"><span class="pill">STEP 01</span><h3>Upload a plant photo</h3><p>Select a clear image of the affected leaf or crop.</p></div><div class="card"><span class="pill">STEP 02</span><h3>Select the crop</h3><p>Choose one of the 14 crop categories represented in the trained model.</p></div><div class="card"><span class="pill">STEP 03</span><h3>View AI result</h3><p>See a model prediction with confidence and supported class.</p></div></div><div class="section-head"><div><h2>Supported crop categories</h2><p>These 14 crop categories are represented in the currently trained 39-class model.</p></div></div><div class="row">${SUPPORTED_CROPS.map(x=>`<span class="pill">${x.label}</span>`).join(' ')}</div><div class="notice" style="margin-top:16px"><strong>Model limitation:</strong> Some crops have only healthy classes or only one disease class. This model is not trained to identify every disease for every crop. Do not upload unsupported crops such as papaya, rice, chilli, cotton or wheat for a reliable diagnosis.</div></main>`}
+function home(){return `<section class="hero"><div class="hero-inner"><span class="eyebrow">🌱 SMART AGRICULTURE PLATFORM</span><h1>Healthy Plants.<br>Smarter Farming.</h1><p>Explore a digital farming assistant that demonstrates plant health scanning, crop care guidance and agricultural product management in one place.</p><div class="hero-actions"><button class="primary" onclick="go('scanner')">Start Plant Scan →</button><button class="secondary" onclick="go('products')">Explore Products</button></div></div></section><main class="container"><div class="section-head"><div><h2>Everything a farmer needs</h2><p>Simple tools designed to support better farming decisions.</p></div></div><div class="grid"><div class="card"><div class="feature-icon">📷</div><h3>Plant Health Scanner</h3><p>Upload a crop image and explore a AI-assisted plant image classification and crop-care guidance.</p><button class="linkbtn" onclick="go('scanner')">Try scanner →</button></div><div class="card"><div class="feature-icon">🧑‍🌾</div><h3>Farmer Dashboard</h3><p>View scan history, plant health activity and a personalized farmer workspace.</p><button class="linkbtn" onclick="requireLogin('dashboard')">Open dashboard →</button></div><div class="card"><div class="feature-icon">🛒</div><h3>Agri Product Store</h3><p>Browse demonstration listings and add products to your local shopping cart.</p><button class="linkbtn" onclick="go('products')">Browse products →</button></div></div><div class="section-head"><div><h2>How it works</h2><p>A simple four-step demonstration.</p></div></div><div class="grid"><div class="card"><span class="pill">STEP 01</span><h3>Upload a plant photo</h3><p>Select a clear image of the affected leaf or crop.</p></div><div class="card"><span class="pill">STEP 02</span><h3>Select the crop</h3><p>Choose one of the 14 crop categories represented in the trained model.</p></div><div class="card"><span class="pill">STEP 03</span><h3>View AI result</h3><p>See a model prediction with confidence and supported class.</p></div></div><div class="section-head"><div><h2>Supported crop categories</h2><p>These 14 crop categories are represented in the currently trained 39-class model.</p></div></div><div class="row">${SUPPORTED_CROPS.map(x=>`<span class="pill">${x.label}</span>`).join(' ')}</div><div class="notice" style="margin-top:16px"><strong>Model limitation:</strong> Some crops have only healthy classes or only one disease class. This model is not trained to identify every disease for every crop. Do not upload unsupported crops such as papaya, rice, chilli, cotton or wheat for a reliable diagnosis.</div></main>`}
 function login(){return `<main class="container"><div class="card form-card"><h2>Welcome back</h2><p class="muted">Sign in to continue to your farming workspace.</p><form onsubmit="doLogin(event)"><div class="field"><label>Email address</label><input id="loginEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="loginPass" type="password" required placeholder="Enter password"></div><button class="primary" style="width:100%">Login</button></form><p class="muted small">Demo farmer: farmer@demo.com / farmer123<br>Demo admin: admin@planthealth.local / admin123</p><p>New here? <button class="linkbtn" onclick="go('register')">Create an account</button></p></div></main>`}
 function register(){return `<main class="container"><div class="card form-card"><h2>Create farmer account</h2><p class="muted">Register to save scans and explore the dashboard.</p><form onsubmit="doRegister(event)"><div class="field"><label>Full name</label><input id="regName" required></div><div class="field"><label>Email</label><input id="regEmail" type="email" required></div><div class="field"><label>Village / Town</label><input id="regVillage" required></div><div class="field"><label>Password</label><input id="regPass" type="password" minlength="6" required></div><button class="primary" style="width:100%">Create account</button></form><p>Already registered? <button class="linkbtn" onclick="go('login')">Login</button></p></div></main>`}
 function dashboard(){if(!currentUser)return login();let mine=db.diagnoses.filter(d=>d.userId===currentUser.id);let healthy=mine.filter(d=>d.status==='Healthy').length;return `<main class="container"><div class="page-title"><div><h1>Farmer Dashboard</h1><p>Welcome back, ${esc(currentUser.name)}. Here's your activity overview.</p></div><button class="primary" onclick="go('scanner')">＋ New plant scan</button></div><div class="stats"><div class="stat"><small>Total scans</small><strong>${mine.length}</strong></div><div class="stat"><small>Healthy results</small><strong>${healthy}</strong></div><div class="stat"><small>Attention needed</small><strong>${mine.length-healthy}</strong></div><div class="stat"><small>Products in cart</small><strong>${db.cart.filter(x=>x.userId===currentUser.id).reduce((a,x)=>a+x.qty,0)}</strong></div></div><div class="section-head"><div><h2>Recent diagnoses</h2><p>Your locally saved scan history.</p></div><button class="secondary" onclick="go('history')">View all</button></div>${mine.length?diagnosisTable(mine.slice().reverse().slice(0,5)):`<div class="card empty">No scans yet. Upload your first plant image to get started.</div>`}<div class="section-head"><div><h2>Quick actions</h2></div></div><div class="grid"><div class="card"><div class="feature-icon">📷</div><h3>Scan a plant</h3><p>Start a new sample plant health assessment.</p><button class="secondary" onclick="go('scanner')">Open scanner</button></div><div class="card"><div class="feature-icon">🛍️</div><h3>Shop products</h3><p>Browse available agriculture products.</p><button class="secondary" onclick="go('products')">Visit store</button></div><div class="card"><div class="feature-icon">👤</div><h3>Your profile</h3><p>${esc(currentUser.email)}<br>${esc(currentUser.village||'')}</p></div></div></main>`}
@@ -72,7 +72,7 @@ function previewImage(e){
  reader.onload=()=>{
   scanImage=reader.result;
   const box=document.getElementById('uploadBox');
-  if(!box)return;
+  if(!box)return;     
   let preview=box.querySelector('img');
   if(!preview){
    preview=document.createElement('img');
@@ -88,7 +88,7 @@ function previewImage(e){
  reader.onerror=()=>toast('Unable to read the selected image');
  reader.readAsDataURL(file);
 }
- async function runAIScan(){
+async function runAIScan(){
  const file=selectedPlantFile || document.getElementById('plantFile')?.files?.[0];
  const cropSelect=document.getElementById('cropSelect');
  selectedCrop=cropSelect?.value||selectedCrop;
@@ -134,7 +134,7 @@ function previewImage(e){
 function aiResultCard(d,label,data){return `<div class="result" style="padding-left:17px"><div class="row"><span class="pill">MODEL PREDICTION</span><span class="pill">${esc(d.crop)}</span></div><h2 style="color:var(--green);margin-bottom:4px">${esc(d.disease)}</h2><p class="muted">Model confidence: ${d.confidence}% · ${esc(d.severity)}</p>${d.image?`<img src="${d.image}" style="width:100%;height:145px;object-fit:cover;border-radius:12px;margin:10px 0">`:''}<p><strong>Predicted class:</strong> ${esc(label)}</p><p><strong>Selected crop:</strong> ${esc(d.crop)}</p><p><strong>Status:</strong> ${esc(d.status)}</p>${Number.isFinite(Number(d.plantHealthScore))?`<p><strong>Estimated screening score:</strong> ${Number(d.plantHealthScore)}/100</p>`:''}<p><strong>AI processing time:</strong> ${Number(d.processingTimeMs||0).toFixed(0)} ms</p><p><strong>Total browser time:</strong> ${Number(d.totalBrowserSeconds||0).toFixed(2)} seconds</p><p style="margin-top:12px"><strong>Interpretation</strong><br>${esc(d.symptoms)}</p><p style="margin-top:12px"><strong>Important</strong><br>${esc(d.treatment)}</p><p class="small muted" style="margin-top:17px">The screening score is an estimate based on the model output, not a measured plant-health percentage. PlantVillage images are mostly controlled-background images; field performance may differ. Confirm important decisions with an agricultural expert.</p><button class="secondary" onclick="go('history')">View saved history</button></div>`}
 function diagnosisTable(arr){return `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Crop</th><th>Sample result</th><th>Status</th></tr></thead><tbody>${arr.map(d=>`<tr><td>${new Date(d.date).toLocaleDateString()}</td><td>${esc(d.crop)}</td><td>${esc(d.disease)}</td><td><span class="pill warning">${esc(d.status)}</span></td></tr>`).join('')}</tbody></table></div>`}
 function history(){if(!currentUser)return login();let mine=db.diagnoses.filter(d=>d.userId===currentUser.id).slice().reverse();return `<main class="container"><div class="page-title"><div><h1>Diagnosis History</h1><p>Previously saved AI scan records.</p></div><button class="primary" onclick="go('scanner')">＋ New scan</button></div>${mine.length?diagnosisTable(mine):`<div class="card empty">No diagnosis history yet.</div>`}<p class="small muted">All records in this prototype are stored in this browser's local storage.</p></main>`}
- function products(){return `<main class="container"><div class="page-title"><div><h1>Agriculture Products</h1><p>Explore sample products managed through the admin panel.</p></div><button class="secondary" onclick="go('cart')">🛒 Cart (${cartCount()})</button></div><div class="grid">${db.products.map(p=>`<div class="card product"><img src="${esc(p.image||'')}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x350/eaf5ec/14532d?text=Agri+Product'"><span class="pill">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="price">${money(p.price)}</div><div class="small muted">${p.stock>0?`${p.stock} in stock`:'Out of stock'}</div><div class="product-actions"><button class="primary" ${p.stock<1?'disabled':''} onclick="addCart('${p.id}')">Add to cart</button><button class="secondary" onclick="productDetails('${p.id}')">Details</button></div></div>`).join('')}</div></main>`}
+function products(){return `<main class="container"><div class="page-title"><div><h1>Agriculture Products</h1><p>Explore sample products managed through the admin panel.</p></div><button class="secondary" onclick="go('cart')">🛒 Cart (${cartCount()})</button></div><div class="grid">${db.products.map(p=>`<div class="card product"><img src="${esc(p.image||'')}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/600x350/eaf5ec/14532d?text=Agri+Product'"><span class="pill">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="price">${money(p.price)}</div><div class="small muted">${p.stock>0?`${p.stock} in stock`:'Out of stock'}</div><div class="product-actions"><button class="primary" ${p.stock<1?'disabled':''} onclick="addCart('${p.id}')">Add to cart</button><button class="secondary" onclick="productDetails('${p.id}')">Details</button></div></div>`).join('')}</div></main>`}
 function productDetails(id){const p=db.products.find(x=>x.id===id);if(!p)return;showModal(`<div class="modalhead"><h2>${esc(p.name)}</h2><button class="close" onclick="closeModal()">✕</button></div><img src="${esc(p.image)}" style="width:100%;height:180px;object-fit:cover;border-radius:12px"><p>${esc(p.description)}</p><h2 style="color:var(--green)">${money(p.price)}</h2><p class="muted">Stock: ${p.stock}</p><button class="primary" onclick="addCart('${p.id}');closeModal()">Add to cart</button>`)}
 function cartCount(){return db.cart.filter(x=>x.userId===(currentUser?.id||'guest')).reduce((a,x)=>a+x.qty,0)}
 function addCart(id){if(!currentUser){toast('Please login to use the cart');go('login');return}let line=db.cart.find(x=>x.userId===currentUser.id&&x.productId===id);if(line)line.qty++;else db.cart.push({userId:currentUser.id,productId:id,qty:1});save();toast('Added to cart');if(active==='products')render()}
@@ -159,6 +159,294 @@ function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 function render(){let pages={home,login,register,dashboard,scanner,history,products,cart,orders,community,admin};document.getElementById('app').innerHTML=nav()+(pages[active]||home)()+footer();window.scrollTo(0,0)}
 render();
 </script>
+<!-- MULTILINGUAL + VOICE ASSISTANT UPGRADE
+     Paste this entire block AFTER the original </script> and BEFORE </body>.
+     It keeps the existing AI_API_URL, model and original app pages. -->
+<script>
+const plantLangKey = 'plantHealthLanguage';
+let plantLanguage = localStorage.getItem(plantLangKey) || 'en';
+
+const plantText = {
+ en: {
+  language:'Language', home:'Home', scanner:'AI Scanner', products:'Products', community:'Community',
+  result:'AI Diagnosis', confidence:'Model confidence', severity:'Review level', predicted:'Predicted class', statusHealthy:'Healthy', statusAttention:'Needs attention', statusReview:'Needs expert review', severityLow:'Low', severityReview:'Requires review',
+  crop:'Selected crop', status:'Screening status', score:'Estimated plant health score',
+  processing:'AI processing time', browser:'Total browser time', symptoms:'What the result means',
+  causes:'Possible cause', treatment:'Suggested next steps', prevention:'Prevention guidance', preventionText:'Use healthy planting material, maintain suitable spacing and airflow, avoid unnecessary leaf wetting, keep the field clean and monitor the crop regularly.',
+  disclaimer:'Important: This is an AI image-screening result, not a confirmed diagnosis. Advice below is general guidance. Confirm serious crop problems with a local agriculture officer or plant pathologist.',
+  healthySymptoms:'The model matched the image with a healthy-leaf class. Continue monitoring the plant; this result cannot rule out every disease or nutrient problem.',
+  diseaseSymptoms:'The image model matched visual patterns associated with this class. Similar leaf marks can have other causes, so the prediction alone does not confirm the disease.',
+  healthyCause:'No disease pattern was identified by this model for the selected image. Soil, water, nutrients and field conditions still affect plant health.',
+  diseaseCause:'The visual pattern may be associated with a disease, pest damage or environmental stress. The exact cause needs field inspection.',
+  healthyTreatment:'Continue normal crop care. Monitor new leaves and compare plants across the field. Do not apply pesticide only because of this scan.',
+  diseaseTreatment:'Inspect several plants and both sides of affected leaves. Remove badly affected plant material only when appropriate, keep tools clean and avoid unnecessary pesticide use. Ask a local agriculture officer before choosing any chemical treatment.',
+  prevention:'Use healthy planting material, maintain suitable spacing and airflow, avoid unnecessary leaf wetting, keep the field clean and monitor the crop regularly.',
+  listen:'🔊 Listen to diagnosis', stop:'Stop voice', history:'View saved history',
+  assistant:'AI Farmer Voice Assistant', assistantDesc:'Ask a common crop-care question by typing or using your microphone.',
+  placeholder:'Ask about watering, fertilizer, yellow leaves, pests or disease…', ask:'Ask assistant', mic:'🎙 Speak question',
+  answer:'Assistant response', noQuestion:'Please type or speak a question first.',
+  voiceUnsupported:'Voice input is not supported in this browser. You can type your question instead.',
+  micError:'Could not start the microphone. Check browser microphone permission.',
+  generic:'I can help with common questions about watering, fertilizer, yellow leaves, pests and disease care. Please ask about one of these topics.',
+  water:'Water according to the crop and soil condition. Check soil moisture before watering, avoid waterlogging and prefer watering near the soil rather than repeatedly wetting leaves.',
+  fertilizer:'Use compost or well-decomposed organic manure based on soil needs. Avoid applying excess fertilizer. A soil test and local agriculture advice can help choose the right nutrient.',
+  yellow:'Yellow leaves can result from overwatering, underwatering, nutrient deficiency, pests or disease. Check soil moisture and inspect both sides of the leaves before deciding on treatment.',
+  pest:'Inspect the underside of leaves and new shoots for insects. Use physical removal or locally recommended integrated pest management where suitable. Confirm the pest before using a pesticide.',
+  diseaseQ:'Keep affected plants under observation, avoid handling wet foliage, clean tools and seek local agricultural advice. Do not select a pesticide based only on an AI image prediction.'
+ },
+ kn: {
+  language:'ಭಾಷೆ', home:'ಮುಖಪುಟ', scanner:'AI ಸ್ಕ್ಯಾನರ್', products:'ಉತ್ಪನ್ನಗಳು', community:'ರೈತರ ಸಮುದಾಯ',
+  result:'AI ರೋಗನಿರ್ಣಯ', confidence:'ಮಾದರಿಯ ವಿಶ್ವಾಸಮಟ್ಟ', severity:'ಪರಿಶೀಲನೆ ಮಟ್ಟ', predicted:'ಮಾದರಿ ಊಹಿಸಿದ ವರ್ಗ', statusHealthy:'ಆರೋಗ್ಯಕರ', statusAttention:'ಗಮನ ಅಗತ್ಯ', statusReview:'ತಜ್ಞರ ಪರಿಶೀಲನೆ ಅಗತ್ಯ', severityLow:'ಕಡಿಮೆ', severityReview:'ಪರಿಶೀಲನೆ ಅಗತ್ಯ',
+  crop:'ಆಯ್ಕೆ ಮಾಡಿದ ಬೆಳೆ', status:'ಪರಿಶೀಲನೆ ಸ್ಥಿತಿ', score:'ಅಂದಾಜು ಸಸ್ಯ ಆರೋಗ್ಯ ಅಂಕ',
+  processing:'AI ಪ್ರಕ್ರಿಯೆ ಸಮಯ', browser:'ಒಟ್ಟು ಬ್ರೌಸರ್ ಸಮಯ', symptoms:'ಫಲಿತಾಂಶದ ಅರ್ಥ',
+  causes:'ಸಂಭಾವ್ಯ ಕಾರಣ', treatment:'ಶಿಫಾರಸು ಮಾಡಿದ ಮುಂದಿನ ಕ್ರಮಗಳು', prevention:'ತಡೆಗಟ್ಟುವ ಸಲಹೆಗಳು', preventionText:'ಆರೋಗ್ಯಕರ ಬೀಜ ಅಥವಾ ನಾಟಿ ವಸ್ತು ಬಳಸಿ, ಸೂಕ್ತ ಅಂತರ ಮತ್ತು ಗಾಳಿಯ ಹರಿವು ಕಾಪಾಡಿ, ಎಲೆಗಳು ಅನಗತ್ಯವಾಗಿ ಒದ್ದೆಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ, ಹೊಲವನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ಬೆಳೆ ಪರಿಶೀಲಿಸಿ.',
+  disclaimer:'ಮುಖ್ಯ ಸೂಚನೆ: ಇದು AI ಚಿತ್ರ ಆಧಾರಿತ ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ ಮಾತ್ರ; ಖಚಿತ ರೋಗನಿರ್ಣಯವಲ್ಲ. ಕೆಳಗಿನ ಸಲಹೆಗಳು ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ. ಗಂಭೀರ ಸಮಸ್ಯೆಗಳಿಗೆ ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಅಥವಾ ಸಸ್ಯ ರೋಗ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+  healthySymptoms:'ಮಾದರಿಯು ಈ ಚಿತ್ರವನ್ನು ಆರೋಗ್ಯಕರ ಎಲೆ ವರ್ಗಕ್ಕೆ ಹೊಂದಿಸಿದೆ. ಸಸ್ಯವನ್ನು ನಿರಂತರವಾಗಿ ಗಮನಿಸಿ. ಈ ಫಲಿತಾಂಶವು ಎಲ್ಲಾ ರೋಗಗಳು ಅಥವಾ ಪೋಷಕಾಂಶ ಸಮಸ್ಯೆಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ತಳ್ಳಿಹಾಕುವುದಿಲ್ಲ.',
+  diseaseSymptoms:'ಚಿತ್ರ ಮಾದರಿಯು ಈ ವರ್ಗಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ದೃಶ್ಯ ಲಕ್ಷಣಗಳನ್ನು ಗುರುತಿಸಿದೆ. ಇದೇ ರೀತಿಯ ಎಲೆ ಗುರುತುಗಳಿಗೆ ಬೇರೆ ಕಾರಣಗಳೂ ಇರಬಹುದು; ಆದ್ದರಿಂದ ಈ ಊಹೆಯೊಂದೇ ರೋಗವನ್ನು ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ.',
+  healthyCause:'ಈ ಚಿತ್ರದಲ್ಲಿ ಈ ಮಾದರಿಯು ರೋಗದ ಲಕ್ಷಣವನ್ನು ಗುರುತಿಸಿಲ್ಲ. ಮಣ್ಣು, ನೀರು, ಪೋಷಕಾಂಶಗಳು ಮತ್ತು ಹೊಲದ ಪರಿಸ್ಥಿತಿಗಳು ಸಸ್ಯದ ಆರೋಗ್ಯದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತವೆ.',
+  diseaseCause:'ಈ ದೃಶ್ಯ ಲಕ್ಷಣವು ರೋಗ, ಕೀಟ ಹಾನಿ ಅಥವಾ ಪರಿಸರ ಒತ್ತಡಕ್ಕೆ ಸಂಬಂಧಿಸಿರಬಹುದು. ನಿಖರ ಕಾರಣ ತಿಳಿಯಲು ಹೊಲದಲ್ಲಿ ಪರಿಶೀಲನೆ ಅಗತ್ಯ.',
+  healthyTreatment:'ಸಾಮಾನ್ಯ ಬೆಳೆ ಆರೈಕೆಯನ್ನು ಮುಂದುವರಿಸಿ. ಹೊಸ ಎಲೆಗಳನ್ನು ಗಮನಿಸಿ ಮತ್ತು ಹೊಲದ ಇತರ ಸಸ್ಯಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ. ಈ ಸ್ಕ್ಯಾನ್ ಕಾರಣಕ್ಕೆ ಮಾತ್ರ ಕೀಟನಾಶಕ ಬಳಸಬೇಡಿ.',
+  diseaseTreatment:'ಹಲವು ಸಸ್ಯಗಳನ್ನು ಮತ್ತು ಹಾನಿಗೊಳಗಾದ ಎಲೆಗಳ ಎರಡೂ ಬದಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಅಗತ್ಯವಿದ್ದಾಗ ಮಾತ್ರ ತೀವ್ರವಾಗಿ ಹಾನಿಗೊಂಡ ಭಾಗಗಳನ್ನು ತೆಗೆದುಹಾಕಿ, ಉಪಕರಣಗಳನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ. ಯಾವುದೇ ರಾಸಾಯನಿಕ ಚಿಕಿತ್ಸೆಗೆ ಮೊದಲು ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+  prevention:'ಆರೋಗ್ಯಕರ ಬೀಜ ಅಥವಾ ನಾಟಿ ವಸ್ತು ಬಳಸಿ, ಸೂಕ್ತ ಅಂತರ ಮತ್ತು ಗಾಳಿಯ ಹರಿವು ಕಾಪಾಡಿ, ಎಲೆಗಳು ಅನಗತ್ಯವಾಗಿ ಒದ್ದೆಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ, ಹೊಲವನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ಬೆಳೆ ಪರಿಶೀಲಿಸಿ.',
+  listen:'🔊 ರೋಗನಿರ್ಣಯವನ್ನು ಕೇಳಿ', stop:'ಧ್ವನಿ ನಿಲ್ಲಿಸಿ', history:'ಉಳಿಸಿದ ಇತಿಹಾಸ ನೋಡಿ',
+  assistant:'AI ರೈತ ಧ್ವನಿ ಸಹಾಯಕ', assistantDesc:'ಟೈಪ್ ಮಾಡುವ ಮೂಲಕ ಅಥವಾ ಮೈಕ್ರೋಫೋನ್ ಬಳಸಿ ಬೆಳೆ ಆರೈಕೆಯ ಪ್ರಶ್ನೆ ಕೇಳಿ.',
+  placeholder:'ನೀರು, ಗೊಬ್ಬರ, ಹಳದಿ ಎಲೆ, ಕೀಟ ಅಥವಾ ರೋಗದ ಬಗ್ಗೆ ಕೇಳಿ…', ask:'ಸಹಾಯಕನನ್ನು ಕೇಳಿ', mic:'🎙 ಧ್ವನಿಯಲ್ಲಿ ಪ್ರಶ್ನಿಸಿ',
+  answer:'ಸಹಾಯಕನ ಉತ್ತರ', noQuestion:'ಮೊದಲು ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ.',
+  voiceUnsupported:'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ. ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು.',
+  micError:'ಮೈಕ್ರೋಫೋನ್ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ. ಬ್ರೌಸರ್ ಅನುಮತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
+  generic:'ನೀರು, ಗೊಬ್ಬರ, ಹಳದಿ ಎಲೆಗಳು, ಕೀಟಗಳು ಮತ್ತು ರೋಗ ಆರೈಕೆಯ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಸಹಾಯ ಮಾಡಬಹುದು. ಈ ವಿಷಯಗಳಲ್ಲಿ ಒಂದರ ಬಗ್ಗೆ ಕೇಳಿ.',
+  water:'ಬೆಳೆ ಮತ್ತು ಮಣ್ಣಿನ ಸ್ಥಿತಿಗೆ ಅನುಗುಣವಾಗಿ ನೀರು ಹಾಕಿ. ನೀರು ಹಾಕುವ ಮೊದಲು ಮಣ್ಣಿನ ತೇವಾಂಶ ಪರಿಶೀಲಿಸಿ. ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ ಮತ್ತು ಎಲೆಗಳನ್ನು ಪದೇಪದೇ ಒದ್ದೆ ಮಾಡುವುದನ್ನು ತಪ್ಪಿಸಿ.',
+  fertilizer:'ಮಣ್ಣಿನ ಅಗತ್ಯಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಕಾಂಪೋಸ್ಟ್ ಅಥವಾ ಚೆನ್ನಾಗಿ ಕೊಳೆತ ಸಾವಯವ ಗೊಬ್ಬರ ಬಳಸಿ. ಅತಿಯಾಗಿ ಗೊಬ್ಬರ ಹಾಕಬೇಡಿ. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ಸಲಹೆ ಸರಿಯಾದ ಪೋಷಕಾಂಶ ಆಯ್ಕೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.',
+  yellow:'ಎಲೆ ಹಳದಿಯಾಗಲು ಹೆಚ್ಚು ಅಥವಾ ಕಡಿಮೆ ನೀರು, ಪೋಷಕಾಂಶ ಕೊರತೆ, ಕೀಟ ಅಥವಾ ರೋಗ ಕಾರಣವಾಗಿರಬಹುದು. ಚಿಕಿತ್ಸೆ ನಿರ್ಧರಿಸುವ ಮೊದಲು ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಎಲೆಗಳ ಎರಡೂ ಬದಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
+  pest:'ಎಲೆಗಳ ಕೆಳಭಾಗ ಮತ್ತು ಹೊಸ ಚಿಗುರುಗಳಲ್ಲಿ ಕೀಟಗಳಿವೆಯೇ ನೋಡಿ. ಸೂಕ್ತವಾದಲ್ಲಿ ಕೈಯಿಂದ ತೆಗೆದುಹಾಕುವ ವಿಧಾನ ಅಥವಾ ಸ್ಥಳೀಯವಾಗಿ ಶಿಫಾರಸು ಮಾಡಿದ ಸಮಗ್ರ ಕೀಟ ನಿರ್ವಹಣೆ ಬಳಸಿ. ಕೀಟನಾಶಕ ಬಳಸುವ ಮೊದಲು ಕೀಟವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
+  diseaseQ:'ಹಾನಿಗೊಳಗಾದ ಸಸ್ಯಗಳನ್ನು ಗಮನಿಸಿ, ಒದ್ದೆಯಾದ ಎಲೆಗಳನ್ನು ಮುಟ್ಟುವುದನ್ನು ತಪ್ಪಿಸಿ, ಉಪಕರಣಗಳನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ಸಲಹೆ ಪಡೆಯಿರಿ. AI ಚಿತ್ರದ ಊಹೆಯೊಂದರ ಆಧಾರದ ಮೇಲೆ ಕೀಟನಾಶಕ ಆಯ್ಕೆ ಮಾಡಬೇಡಿ.'
+ },
+ hi: {
+  language:'भाषा', home:'होम', scanner:'AI स्कैनर', products:'उत्पाद', community:'किसान समुदाय',
+  result:'AI निदान', confidence:'मॉडल का विश्वास स्तर', severity:'समीक्षा स्तर', predicted:'मॉडल का अनुमानित वर्ग', statusHealthy:'स्वस्थ', statusAttention:'ध्यान देने की जरूरत', statusReview:'विशेषज्ञ से जाँच जरूरी', severityLow:'कम', severityReview:'समीक्षा जरूरी',
+  crop:'चुनी गई फसल', status:'जाँच की स्थिति', score:'अनुमानित पौधा स्वास्थ्य स्कोर',
+  processing:'AI प्रोसेसिंग समय', browser:'कुल ब्राउज़र समय', symptoms:'इस परिणाम का अर्थ',
+  causes:'संभावित कारण', treatment:'सुझाए गए अगले कदम', prevention:'बचाव के सुझाव', preventionText:'स्वस्थ बीज या पौध सामग्री का उपयोग करें, उचित दूरी और हवा का प्रवाह रखें, पत्तियों को बार-बार गीला करने से बचें, खेत साफ रखें और फसल की नियमित निगरानी करें।',
+  disclaimer:'महत्वपूर्ण: यह AI छवि-आधारित प्रारंभिक जाँच है, पक्का निदान नहीं। नीचे दी गई सलाह सामान्य मार्गदर्शन है। गंभीर समस्या के लिए स्थानीय कृषि अधिकारी या पादप रोग विशेषज्ञ से संपर्क करें।',
+  healthySymptoms:'मॉडल ने इस छवि को स्वस्थ पत्ती वाले वर्ग से मिलाया है। पौधे की निगरानी जारी रखें। यह परिणाम हर बीमारी या पोषक तत्व की समस्या को पूरी तरह खारिज नहीं करता।',
+  diseaseSymptoms:'छवि मॉडल ने इस वर्ग से जुड़े दृश्य संकेतों से मिलान किया है। ऐसे पत्ती के निशानों के अन्य कारण भी हो सकते हैं; केवल यह अनुमान बीमारी की पुष्टि नहीं करता।',
+  healthyCause:'इस मॉडल ने चुनी गई छवि में बीमारी का पैटर्न नहीं पहचाना। मिट्टी, पानी, पोषक तत्व और खेत की स्थिति फिर भी पौधे के स्वास्थ्य को प्रभावित करते हैं।',
+  diseaseCause:'यह दृश्य पैटर्न बीमारी, कीट से नुकसान या पर्यावरणीय तनाव से जुड़ा हो सकता है। सही कारण जानने के लिए खेत में जाँच जरूरी है।',
+  healthyTreatment:'सामान्य फसल देखभाल जारी रखें। नई पत्तियों पर नज़र रखें और खेत के अन्य पौधों से तुलना करें। केवल इस स्कैन के कारण कीटनाशक न डालें।',
+  diseaseTreatment:'कई पौधों और प्रभावित पत्तियों के दोनों तरफ जाँच करें। जरूरत होने पर ही बहुत प्रभावित हिस्से हटाएँ और औज़ार साफ रखें। किसी रासायनिक उपचार से पहले स्थानीय कृषि अधिकारी से सलाह लें।',
+  prevention:'स्वस्थ बीज या पौध सामग्री का उपयोग करें, उचित दूरी और हवा का प्रवाह रखें, पत्तियों को बार-बार गीला करने से बचें, खेत साफ रखें और फसल की नियमित निगरानी करें।',
+  listen:'🔊 निदान सुनें', stop:'आवाज़ रोकें', history:'सहेजा गया इतिहास देखें',
+  assistant:'AI किसान वॉइस सहायक', assistantDesc:'टाइप करके या माइक्रोफ़ोन से फसल देखभाल का सवाल पूछें।',
+  placeholder:'पानी, खाद, पीली पत्तियाँ, कीट या बीमारी के बारे में पूछें…', ask:'सहायक से पूछें', mic:'🎙 बोलकर पूछें',
+  answer:'सहायक का जवाब', noQuestion:'पहले अपना सवाल टाइप करें या बोलें।',
+  voiceUnsupported:'इस ब्राउज़र में आवाज़ से सवाल पूछना उपलब्ध नहीं है। आप सवाल टाइप कर सकते हैं।',
+  micError:'माइक्रोफ़ोन शुरू नहीं हो सका। ब्राउज़र की अनुमति जाँचें।',
+  generic:'मैं पानी, खाद, पीली पत्तियों, कीट और बीमारी की देखभाल से जुड़े सामान्य सवालों में मदद कर सकता हूँ। कृपया इनमें से किसी विषय पर पूछें।',
+  water:'फसल और मिट्टी की स्थिति के अनुसार पानी दें। पानी देने से पहले मिट्टी की नमी जाँचें, जलभराव से बचें और पत्तियों को बार-बार गीला करने के बजाय मिट्टी के पास पानी दें।',
+  fertilizer:'मिट्टी की जरूरत के अनुसार कम्पोस्ट या अच्छी तरह सड़ी जैविक खाद डालें। जरूरत से ज्यादा खाद न डालें। मिट्टी की जाँच और स्थानीय कृषि सलाह सही पोषक तत्व चुनने में मदद कर सकती है।',
+  yellow:'पत्तियाँ पीली होने के कारण अधिक या कम पानी, पोषक तत्वों की कमी, कीट या बीमारी हो सकते हैं। उपचार तय करने से पहले मिट्टी की नमी और पत्तियों के दोनों तरफ जाँच करें।',
+  pest:'पत्तियों के नीचे और नई शाखाओं पर कीट देखें। जहाँ उचित हो, हाथ से हटाने या स्थानीय रूप से सुझाए गए एकीकृत कीट प्रबंधन का उपयोग करें। कीटनाशक से पहले कीट की पहचान करें।',
+  diseaseQ:'प्रभावित पौधों पर नज़र रखें, गीली पत्तियों को छूने से बचें, औज़ार साफ रखें और स्थानीय कृषि सलाह लें। केवल AI छवि अनुमान के आधार पर कीटनाशक न चुनें।'
+ }
+};
+
+const plantCropNames = {
+ Apple:{kn:'ಸೇಬು',hi:'सेब'}, Blueberry:{kn:'ಬ್ಲೂಬೆರಿ',hi:'ब्लूबेरी'},
+ Cherry:{kn:'ಚೆರ್ರಿ',hi:'चेरी'}, Corn:{kn:'ಮೆಕ್ಕೆಜೋಳ',hi:'मक्का'},
+ Grape:{kn:'ದ್ರಾಕ್ಷಿ',hi:'अंगूर'}, Orange:{kn:'ಕಿತ್ತಳೆ',hi:'संतरा'},
+ Peach:{kn:'ಪೀಚ್',hi:'आड़ू'}, 'Bell Pepper':{kn:'ದಪ್ಪ ಮೆಣಸಿನಕಾಯಿ',hi:'शिमला मिर्च'},
+ Potato:{kn:'ಆಲೂಗಡ್ಡೆ',hi:'आलू'}, Raspberry:{kn:'ರಾಸ್ಪ್ಬೆರಿ',hi:'रसभरी'},
+ Soybean:{kn:'ಸೋಯಾಬೀನ್',hi:'सोयाबीन'}, Squash:{kn:'ಸ್ಕ್ವ್ಯಾಷ್',hi:'स्क्वैश'},
+ Strawberry:{kn:'ಸ್ಟ್ರಾಬೆರಿ',hi:'स्ट्रॉबेरी'}, Tomato:{kn:'ಟೊಮೇಟೊ',hi:'टमाटर'}
+};
+const plantDiseaseNames = {
+ 'Apple scab':{kn:'ಸೇಬಿನ ಸ್ಕ್ಯಾಬ್ ರೋಗ',hi:'सेब का स्कैब रोग'},
+ 'Black rot':{kn:'ಕಪ್ಪು ಕೊಳೆ ರೋಗ',hi:'ब्लैक रॉट रोग'},
+ 'Cedar apple rust':{kn:'ಸೀಡರ್ ಆಪಲ್ ರಸ್ಟ್',hi:'सीडर एप्पल रस्ट'},
+ 'Powdery mildew':{kn:'ಪೌಡರಿ ಮಿಲ್ಡ್ಯೂ ರೋಗ',hi:'पाउडरी मिल्ड्यू रोग'},
+ 'Cercospora leaf spot Gray leaf spot':{kn:'ಸೆರ್ಕೋಸ್ಪೋರಾ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ',hi:'सेर्कोस्पोरा पत्ती धब्बा रोग'},
+ 'Common rust':{kn:'ಸಾಮಾನ್ಯ ತುಕ್ಕು ರೋಗ',hi:'कॉमन रस्ट रोग'},
+ 'Northern Leaf Blight':{kn:'ಉತ್ತರ ಎಲೆ ಅಂಗಮಾರಿ ರೋಗ',hi:'नॉर्दर्न लीफ ब्लाइट'},
+ 'Esca (Black Measles)':{kn:'ಎಸ್ಕಾ (ಕಪ್ಪು ದಡಾರ) ರೋಗ',hi:'एस्का (ब्लैक मीज़ल्स) रोग'},
+ 'Leaf blight (Isariopsis Leaf Spot)':{kn:'ಎಲೆ ಅಂಗಮಾರಿ ರೋಗ',hi:'लीफ ब्लाइट रोग'},
+ 'Haunglongbing (Citrus greening)':{kn:'ಸಿಟ್ರಸ್ ಗ್ರೀನಿಂಗ್ ರೋಗ',hi:'सिट्रस ग्रीनिंग रोग'},
+ 'Bacterial spot':{kn:'ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ',hi:'बैक्टीरियल स्पॉट रोग'},
+ 'Early blight':{kn:'ಮುಂಗಾರು ಅಂಗಮಾರಿ ರೋಗ',hi:'अर्ली ब्लाइट रोग'},
+ 'Late blight':{kn:'ತಡ ಅಂಗಮಾರಿ ರೋಗ',hi:'लेट ब्लाइट रोग'},
+ 'Leaf scorch':{kn:'ಎಲೆ ಸುಡುವಿಕೆ',hi:'लीफ स्कॉर्च'},
+ 'Septoria leaf spot':{kn:'ಸೆಪ್ಟೋರಿಯಾ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ',hi:'सेप्टोरिया लीफ स्पॉट'},
+ 'Spider mites Two-spotted spider mite':{kn:'ಸ್ಪೈಡರ್ ಮೈಟ್ ಹಾನಿ',hi:'स्पाइडर माइट का नुकसान'},
+ 'Target Spot':{kn:'ಟಾರ್ಗೆಟ್ ಸ್ಪಾಟ್ ರೋಗ',hi:'टार्गेट स्पॉट रोग'},
+ 'Tomato Yellow Leaf Curl Virus':{kn:'ಟೊಮೇಟೊ ಹಳದಿ ಎಲೆ ಸುರುಳಿ ವೈರಸ್',hi:'टमाटर पीला पत्ती मुड़न वायरस'},
+ 'Tomato mosaic virus':{kn:'ಟೊಮೇಟೊ ಮೊಸಾಯಿಕ್ ವೈರಸ್',hi:'टमाटर मोज़ेक वायरस'},
+ 'Leaf Mold':{kn:'ಎಲೆ ಮೋಲ್ಡ್ ರೋಗ',hi:'लीफ मोल्ड रोग'},
+ 'healthy':{kn:'ಆರೋಗ್ಯಕರ',hi:'स्वस्थ'}
+};
+
+function plantT(key){return (plantText[plantLanguage]||plantText.en)[key]||plantText.en[key]||key;}
+function plantLangCode(){return plantLanguage==='kn'?'kn-IN':plantLanguage==='hi'?'hi-IN':'en-IN';}
+function plantCropName(name){
+ const item=plantCropNames[name];
+ return plantLanguage==='en'||!item?name:item[plantLanguage]||name;
+}
+function plantDiseaseName(name){
+ if(plantLanguage==='en')return name;
+ const clean=String(name||'').replaceAll('_',' ').trim();
+ for(const key of Object.keys(plantDiseaseNames)){
+  if(clean.toLowerCase().includes(key.toLowerCase())){
+   const val=plantDiseaseNames[key][plantLanguage];
+   if(val)return val;
+  }
+ }
+ return clean;
+}
+function setPlantLanguage(value){
+ plantLanguage=['en','kn','hi'].includes(value)?value:'en';
+ localStorage.setItem(plantLangKey,plantLanguage);
+ render();
+ if(active==='scanner'&&lastDiagnosis){
+  const panel=document.getElementById('scanResult');
+  if(panel)panel.innerHTML=aiResultCard(lastDiagnosis,lastDiagnosis.disease,{});
+ }
+}
+
+const plantOriginalNav=nav;
+nav=function(){
+ let html=plantOriginalNav();
+ const replacements=[
+  ['>Home</button>','>'+plantT('home')+'</button>'],
+  ['>AI Scanner</button>','>'+plantT('scanner')+'</button>'],
+  ['>Products</button>','>'+plantT('products')+'</button>'],
+  ['>Community</button>','>'+plantT('community')+'</button>']
+ ];
+ replacements.forEach(([a,b])=>html=html.replace(a,b));
+ const picker=`<div class="language-picker" style="display:flex;align-items:center;gap:7px;margin-left:8px"><label for="plantLanguageSelect" style="font-size:12px;font-weight:700;color:#435348">${plantT('language')}</label><select id="plantLanguageSelect" onchange="setPlantLanguage(this.value)" aria-label="Select language" style="padding:8px;border:1px solid #d6e1d8;border-radius:9px;background:#fff;color:#14532d"><option value="en" ${plantLanguage==='en'?'selected':''}>English</option><option value="kn" ${plantLanguage==='kn'?'selected':''}>ಕನ್ನಡ</option><option value="hi" ${plantLanguage==='hi'?'selected':''}>हिन्दी</option></select></div>`;
+ return html.replace('</header>',picker+'</header>');
+};
+
+const plantOriginalScanner=scanner;
+scanner=function(){
+ let html=plantOriginalScanner();
+ const assistant=`<section class="card" id="plantVoiceAssistant" style="margin-top:18px">
+  <div class="row"><div class="feature-icon">🎙️</div><div><h3 style="margin:0">${plantT('assistant')}</h3><p class="muted small">${plantT('assistantDesc')}</p></div></div>
+  <div class="field"><label for="plantQuestion">${plantT('assistant')}</label><input id="plantQuestion" type="text" placeholder="${plantT('placeholder')}" onkeydown="if(event.key==='Enter')askPlantAssistant()"></div>
+  <div class="row"><button class="primary" onclick="askPlantAssistant()">${plantT('ask')}</button><button class="secondary" onclick="startPlantVoiceInput()">${plantT('mic')}</button><button class="secondary" onclick="stopPlantSpeech()">${plantT('stop')}</button></div>
+  <div id="plantAssistantAnswer" class="notice" style="margin-top:14px;display:none"><strong>${plantT('answer')}</strong><p id="plantAssistantAnswerText" style="margin:7px 0 0"></p></div>
+  <p class="small muted" style="margin-top:12px">Voice recognition availability depends on your browser and microphone permissions. Typed questions remain available as a fallback.</p>
+ </section>`;
+ return html.replace('<div class="notice" style="margin-top:18px">',assistant+'<div class="notice" style="margin-top:18px">');
+};
+
+function plantLocalizedStatus(d){
+ const value=String(d.status||'').toLowerCase();
+ if(value.includes('healthy'))return plantT('statusHealthy');
+ if(value.includes('review'))return plantT('statusReview');
+ return plantT('statusAttention');
+}
+function plantLocalizedSeverity(d){
+ const value=String(d.severity||'').toLowerCase();
+ if(value==='low')return plantT('severityLow');
+ return value?plantT('severityReview'):'';
+}
+function plantDiagnosisText(d){
+ const healthy=/healthy/i.test(d.disease||'');
+ const uncertain=/unable|review/i.test(d.disease||'')||/review/i.test(d.status||'');
+ const crop=plantCropName(d.crop||'');
+ const disease=plantDiseaseName(d.disease||'');
+ const parts=[
+  `${plantT('result')}.`,
+  `${plantT('crop')}: ${crop}.`,
+  `${plantT('predicted')}: ${disease}.`,
+  `${plantT('confidence')}: ${Number(d.confidence)||0} percent.`,
+  `${plantT('status')}: ${plantLocalizedStatus(d)}.`,
+  `${plantT('symptoms')}: ${uncertain?plantT('diseaseSymptoms'):healthy?plantT('healthySymptoms'):plantT('diseaseSymptoms')}`,
+  `${plantT('causes')}: ${uncertain?plantT('diseaseCause'):healthy?plantT('healthyCause'):plantT('diseaseCause')}`,
+  `${plantT('treatment')}: ${uncertain?plantT('diseaseTreatment'):healthy?plantT('healthyTreatment'):plantT('diseaseTreatment')}`,
+  `${plantT('prevention')}: ${plantT('preventionText')}`
+ ];
+ return parts.join(' ');
+}
+function speakPlantText(text){
+ if(!('speechSynthesis' in window)){toast('Text-to-speech is not available in this browser');return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=plantLangCode();
+ utterance.rate=0.88;
+ const voices=window.speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase()===plantLangCode().toLowerCase())||
+  voices.find(v=>v.lang.toLowerCase().startsWith(plantLanguage));
+ if(voice)utterance.voice=voice;
+ window.speechSynthesis.speak(utterance);
+}
+function speakPlantDiagnosis(){if(!lastDiagnosis){toast('Please scan a leaf first');return;}speakPlantText(plantDiagnosisText(lastDiagnosis));}
+function stopPlantSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
+
+aiResultCard=function(d,label,data){
+ const healthy=/healthy/i.test(d.disease||'');
+ const uncertain=/unable|review/i.test(d.disease||'')||/review/i.test(d.status||'');
+ const crop=plantCropName(d.crop||'');
+ const disease=plantDiseaseName(d.disease||label||'');
+ const predictedLabel=`${crop} — ${disease}`;
+ const symptoms=uncertain?plantT('diseaseSymptoms'):healthy?plantT('healthySymptoms'):plantT('diseaseSymptoms');
+ const cause=uncertain?plantT('diseaseCause'):healthy?plantT('healthyCause'):plantT('diseaseCause');
+ const treatment=uncertain?plantT('diseaseTreatment'):healthy?plantT('healthyTreatment'):plantT('diseaseTreatment');
+ return `<div class="result" style="padding-left:17px">
+  <div class="row"><span class="pill">${plantT('result')}</span><span class="pill">${esc(crop)}</span></div>
+  <h2 style="color:var(--green);margin-bottom:4px">${esc(disease)}</h2>
+  <p class="muted">${plantT('confidence')}: ${Number(d.confidence)||0}% · ${esc(plantLocalizedSeverity(d))}</p>
+  ${d.image?`<img src="${d.image}" alt="Scanned leaf" style="width:100%;height:145px;object-fit:cover;border-radius:12px;margin:10px 0">`:''}
+  <p><strong>${plantT('predicted')}:</strong> ${esc(predictedLabel)}</p>
+  <p><strong>${plantT('crop')}:</strong> ${esc(crop)}</p>
+  <p><strong>${plantT('status')}:</strong> ${esc(plantLocalizedStatus(d))}</p>
+  ${Number.isFinite(Number(d.plantHealthScore))?`<p><strong>${plantT('score')}:</strong> ${Number(d.plantHealthScore)}/100</p>`:''}
+  <p><strong>${plantT('processing')}:</strong> ${Number(d.processingTimeMs||0).toFixed(0)} ms</p>
+  <p><strong>${plantT('browser')}:</strong> ${Number(d.totalBrowserSeconds||0).toFixed(2)} s</p>
+  <p style="margin-top:12px"><strong>${plantT('symptoms')}</strong><br>${symptoms}</p>
+  <p style="margin-top:12px"><strong>${plantT('causes')}</strong><br>${cause}</p>
+  <p style="margin-top:12px"><strong>${plantT('treatment')}</strong><br>${treatment}</p>
+  <p style="margin-top:12px"><strong>${plantT('prevention')}</strong><br>${plantT('preventionText')}</p>
+  <div class="notice" style="margin-top:14px">${plantT('disclaimer')}</div>
+  <div class="row" style="margin-top:14px"><button class="primary" onclick="speakPlantDiagnosis()">${plantT('listen')}</button><button class="secondary" onclick="stopPlantSpeech()">${plantT('stop')}</button><button class="secondary" onclick="go('history')">${plantT('history')}</button></div>
+ </div>`;
+};
+
+function getPlantAssistantAnswer(question){
+ const q=String(question||'').toLowerCase();
+ if(/water|watering|irrigat|నీರು|ನೀರು|ನೀರಾವರಿ|पानी|सिंचाई/.test(q))return plantT('water');
+ if(/fertiliz|manure|compost|ಗೊಬ್ಬರ|ಕಾಂಪೋಸ್ಟ್|खाद|उर्वरक|कम्पोस्ट/.test(q))return plantT('fertilizer');
+ if(/yellow|yellowing|ಹಳದಿ|ಹಳದಿಯಾಗ|पीला|पीली|पीले|पत्ते पीले/.test(q))return plantT('yellow');
+ if(/pest|insect|bug|ಕೀಟ|ಹುಳು|ಕೀಟನಾಶಕ|कीट|कीड़ा|कीटनाशक/.test(q))return plantT('pest');
+ if(/disease|treat|medicine|ರೋಗ|ಚಿಕಿತ್ಸೆ|ಔಷಧಿ|ರೋಗಕ್ಕೆ|बीमारी|रोग|इलाज|दवा|उपचार/.test(q))return plantT('diseaseQ');
+ return plantT('generic');
+}
+function askPlantAssistant(){
+ const input=document.getElementById('plantQuestion');
+ const question=input?.value.trim();
+ if(!question){toast(plantT('noQuestion'));return;}
+ const answer=getPlantAssistantAnswer(question);
+ const box=document.getElementById('plantAssistantAnswer');
+ const text=document.getElementById('plantAssistantAnswerText');
+ if(box&&text){text.textContent=answer;box.style.display='block';}
+ speakPlantText(answer);
+}
+function startPlantVoiceInput(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){toast(plantT('voiceUnsupported'));return;}
+ const recognition=new Recognition();
+ recognition.lang=plantLangCode();
+ recognition.interimResults=false;
+ recognition.maxAlternatives=1;
+ recognition.onresult=function(event){
+  const input=document.getElementById('plantQuestion');
+  if(input){input.value=event.results[0][0].transcript;askPlantAssistant();}
+ };
+ recognition.onerror=function(){toast(plantT('micError'));};
+ try{recognition.start();}catch(e){toast(plantT('micError'));}
+}
+
+render();
+</script>
+
 </body>
 </html>
 <!-- Latest GitHub Pages deployment -->
