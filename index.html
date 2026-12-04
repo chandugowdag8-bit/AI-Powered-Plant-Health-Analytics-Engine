@@ -123,7 +123,7 @@ async function runAIScan(){
   }
   const healthy=/healthy/i.test(disease);
   const uncertain=data.status==='uncertain'||confidence<60;
-  const diagnosis={id:'d'+Date.now(),userId:currentUser?.id||'guest',crop,disease:uncertain?'Unable to identify confidently':(disease||label),status:uncertain?'Needs expert review':(healthy?'Healthy':'Needs Attention'),confidence,severity:healthy?'Low':'Requires review',image:scanImage,date:new Date().toISOString(),symptoms:uncertain?'The model could not make a sufficiently confident classification.':'The model classified the uploaded leaf image as '+label+'.',cause:'The model predicts a visual class; it does not confirm the biological cause.',treatment:'Do not apply pesticides based only on this automated result. Confirm with a local agriculture officer or qualified plant pathologist.',prevention:'Use clean planting material, monitor the crop regularly and follow local agricultural guidance.',model:'MobileNetV2 trained on PlantVillage',plantHealthScore:data.plant_health_score,processingTimeMs:data.processing_time_ms,totalBrowserSeconds:(performance.now()-startedAt)/1000};
+  const diagnosis={id:'d'+Date.now(),modelClass:label,userId:currentUser?.id||'guest',crop,disease:uncertain?'Unable to identify confidently':(disease||label),status:uncertain?'Needs expert review':(healthy?'Healthy':'Needs Attention'),confidence,severity:healthy?'Low':'Requires review',image:scanImage,date:new Date().toISOString(),symptoms:uncertain?'The model could not make a sufficiently confident classification.':'The model classified the uploaded leaf image as '+label+'.',cause:'The model predicts a visual class; it does not confirm the biological cause.',treatment:'Do not apply pesticides based only on this automated result. Confirm with a local agriculture officer or qualified plant pathologist.',prevention:'Use clean planting material, monitor the crop regularly and follow local agricultural guidance.',model:'MobileNetV2 trained on PlantVillage',plantHealthScore:data.plant_health_score,processingTimeMs:data.processing_time_ms,totalBrowserSeconds:(performance.now()-startedAt)/1000};
   lastDiagnosis=diagnosis;if(currentUser){db.diagnoses.push(diagnosis);save()}
   panel.innerHTML=aiResultCard(diagnosis,label,data);toast('AI analysis completed');
  }catch(err){
@@ -172,7 +172,7 @@ const plantText = {
   result:'AI Diagnosis', confidence:'Model confidence', severity:'Review level', predicted:'Predicted class', statusHealthy:'Healthy', statusAttention:'Needs attention', statusReview:'Needs expert review', severityLow:'Low', severityReview:'Requires review',
   crop:'Selected crop', status:'Screening status', score:'Estimated plant health score',
   processing:'AI processing time', browser:'Total browser time', symptoms:'What the result means',
-  causes:'Possible cause', treatment:'Suggested next steps', prevention:'Prevention guidance', preventionText:'Use healthy planting material, maintain suitable spacing and airflow, avoid unnecessary leaf wetting, keep the field clean and monitor the crop regularly.',
+  causes:'Possible cause', treatment:'Suggested next steps', prevention:'Prevention guidance', organicLabel:'Organic management', chemicalLabel:'Chemical option (if locally registered)', applicationLabel:'Application and safety', noSprayLabel:'Important: no curative spray', preventionText:'Use healthy planting material, maintain suitable spacing and airflow, avoid unnecessary leaf wetting, keep the field clean and monitor the crop regularly.',
   disclaimer:'Important: This is an AI image-screening result, not a confirmed diagnosis. Advice below is general guidance. Confirm serious crop problems with a local agriculture officer or plant pathologist.',
   healthySymptoms:'The model matched the image with a healthy-leaf class. Continue monitoring the plant; this result cannot rule out every disease or nutrient problem.',
   diseaseSymptoms:'The image model matched visual patterns associated with this class. Similar leaf marks can have other causes, so the prediction alone does not confirm the disease.',
@@ -199,7 +199,7 @@ const plantText = {
   result:'AI ರೋಗನಿರ್ಣಯ', confidence:'ಮಾದರಿಯ ವಿಶ್ವಾಸಮಟ್ಟ', severity:'ಪರಿಶೀಲನೆ ಮಟ್ಟ', predicted:'ಮಾದರಿ ಊಹಿಸಿದ ವರ್ಗ', statusHealthy:'ಆರೋಗ್ಯಕರ', statusAttention:'ಗಮನ ಅಗತ್ಯ', statusReview:'ತಜ್ಞರ ಪರಿಶೀಲನೆ ಅಗತ್ಯ', severityLow:'ಕಡಿಮೆ', severityReview:'ಪರಿಶೀಲನೆ ಅಗತ್ಯ',
   crop:'ಆಯ್ಕೆ ಮಾಡಿದ ಬೆಳೆ', status:'ಪರಿಶೀಲನೆ ಸ್ಥಿತಿ', score:'ಅಂದಾಜು ಸಸ್ಯ ಆರೋಗ್ಯ ಅಂಕ',
   processing:'AI ಪ್ರಕ್ರಿಯೆ ಸಮಯ', browser:'ಒಟ್ಟು ಬ್ರೌಸರ್ ಸಮಯ', symptoms:'ಫಲಿತಾಂಶದ ಅರ್ಥ',
-  causes:'ಸಂಭಾವ್ಯ ಕಾರಣ', treatment:'ಶಿಫಾರಸು ಮಾಡಿದ ಮುಂದಿನ ಕ್ರಮಗಳು', prevention:'ತಡೆಗಟ್ಟುವ ಸಲಹೆಗಳು', preventionText:'ಆರೋಗ್ಯಕರ ಬೀಜ ಅಥವಾ ನಾಟಿ ವಸ್ತು ಬಳಸಿ, ಸೂಕ್ತ ಅಂತರ ಮತ್ತು ಗಾಳಿಯ ಹರಿವು ಕಾಪಾಡಿ, ಎಲೆಗಳು ಅನಗತ್ಯವಾಗಿ ಒದ್ದೆಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ, ಹೊಲವನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ಬೆಳೆ ಪರಿಶೀಲಿಸಿ.',
+  causes:'ಸಂಭಾವ್ಯ ಕಾರಣ', treatment:'ಶಿಫಾರಸು ಮಾಡಿದ ಮುಂದಿನ ಕ್ರಮಗಳು', prevention:'ತಡೆಗಟ್ಟುವ ಸಲಹೆಗಳು', organicLabel:'ಸಾವಯವ ನಿರ್ವಹಣೆ', chemicalLabel:'ರಾಸಾಯನಿಕ ಆಯ್ಕೆ (ಸ್ಥಳೀಯವಾಗಿ ನೋಂದಾಯಿತವಾಗಿದ್ದರೆ)', applicationLabel:'ಅನ್ವಯಿಸುವ ವಿಧಾನ ಮತ್ತು ಸುರಕ್ಷತೆ', noSprayLabel:'ಮುಖ್ಯ: ಗುಣಪಡಿಸುವ ಸಿಂಪಡಣೆ ಇಲ್ಲ', preventionText:'ಆರೋಗ್ಯಕರ ಬೀಜ ಅಥವಾ ನಾಟಿ ವಸ್ತು ಬಳಸಿ, ಸೂಕ್ತ ಅಂತರ ಮತ್ತು ಗಾಳಿಯ ಹರಿವು ಕಾಪಾಡಿ, ಎಲೆಗಳು ಅನಗತ್ಯವಾಗಿ ಒದ್ದೆಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ, ಹೊಲವನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ಬೆಳೆ ಪರಿಶೀಲಿಸಿ.',
   disclaimer:'ಮುಖ್ಯ ಸೂಚನೆ: ಇದು AI ಚಿತ್ರ ಆಧಾರಿತ ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ ಮಾತ್ರ; ಖಚಿತ ರೋಗನಿರ್ಣಯವಲ್ಲ. ಕೆಳಗಿನ ಸಲಹೆಗಳು ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ. ಗಂಭೀರ ಸಮಸ್ಯೆಗಳಿಗೆ ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಅಥವಾ ಸಸ್ಯ ರೋಗ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
   healthySymptoms:'ಮಾದರಿಯು ಈ ಚಿತ್ರವನ್ನು ಆರೋಗ್ಯಕರ ಎಲೆ ವರ್ಗಕ್ಕೆ ಹೊಂದಿಸಿದೆ. ಸಸ್ಯವನ್ನು ನಿರಂತರವಾಗಿ ಗಮನಿಸಿ. ಈ ಫಲಿತಾಂಶವು ಎಲ್ಲಾ ರೋಗಗಳು ಅಥವಾ ಪೋಷಕಾಂಶ ಸಮಸ್ಯೆಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ತಳ್ಳಿಹಾಕುವುದಿಲ್ಲ.',
   diseaseSymptoms:'ಚಿತ್ರ ಮಾದರಿಯು ಈ ವರ್ಗಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ದೃಶ್ಯ ಲಕ್ಷಣಗಳನ್ನು ಗುರುತಿಸಿದೆ. ಇದೇ ರೀತಿಯ ಎಲೆ ಗುರುತುಗಳಿಗೆ ಬೇರೆ ಕಾರಣಗಳೂ ಇರಬಹುದು; ಆದ್ದರಿಂದ ಈ ಊಹೆಯೊಂದೇ ರೋಗವನ್ನು ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ.',
@@ -226,7 +226,7 @@ const plantText = {
   result:'AI निदान', confidence:'मॉडल का विश्वास स्तर', severity:'समीक्षा स्तर', predicted:'मॉडल का अनुमानित वर्ग', statusHealthy:'स्वस्थ', statusAttention:'ध्यान देने की जरूरत', statusReview:'विशेषज्ञ से जाँच जरूरी', severityLow:'कम', severityReview:'समीक्षा जरूरी',
   crop:'चुनी गई फसल', status:'जाँच की स्थिति', score:'अनुमानित पौधा स्वास्थ्य स्कोर',
   processing:'AI प्रोसेसिंग समय', browser:'कुल ब्राउज़र समय', symptoms:'इस परिणाम का अर्थ',
-  causes:'संभावित कारण', treatment:'सुझाए गए अगले कदम', prevention:'बचाव के सुझाव', preventionText:'स्वस्थ बीज या पौध सामग्री का उपयोग करें, उचित दूरी और हवा का प्रवाह रखें, पत्तियों को बार-बार गीला करने से बचें, खेत साफ रखें और फसल की नियमित निगरानी करें।',
+  causes:'संभावित कारण', treatment:'सुझाए गए अगले कदम', prevention:'बचाव के सुझाव', organicLabel:'जैविक प्रबंधन', chemicalLabel:'रासायनिक विकल्प (स्थानीय पंजीकरण होने पर)', applicationLabel:'उपयोग और सुरक्षा', noSprayLabel:'महत्वपूर्ण: उपचारात्मक स्प्रे उपलब्ध नहीं', preventionText:'स्वस्थ बीज या पौध सामग्री का उपयोग करें, उचित दूरी और हवा का प्रवाह रखें, पत्तियों को बार-बार गीला करने से बचें, खेत साफ रखें और फसल की नियमित निगरानी करें।',
   disclaimer:'महत्वपूर्ण: यह AI छवि-आधारित प्रारंभिक जाँच है, पक्का निदान नहीं। नीचे दी गई सलाह सामान्य मार्गदर्शन है। गंभीर समस्या के लिए स्थानीय कृषि अधिकारी या पादप रोग विशेषज्ञ से संपर्क करें।',
   healthySymptoms:'मॉडल ने इस छवि को स्वस्थ पत्ती वाले वर्ग से मिलाया है। पौधे की निगरानी जारी रखें। यह परिणाम हर बीमारी या पोषक तत्व की समस्या को पूरी तरह खारिज नहीं करता।',
   diseaseSymptoms:'छवि मॉडल ने इस वर्ग से जुड़े दृश्य संकेतों से मिलान किया है। ऐसे पत्ती के निशानों के अन्य कारण भी हो सकते हैं; केवल यह अनुमान बीमारी की पुष्टि नहीं करता।',
@@ -378,34 +378,144 @@ function speakPlantText(text){
  if(voice)utterance.voice=voice;
  window.speechSynthesis.speak(utterance);
 }
-function speakPlantDiagnosis(){if(!lastDiagnosis){toast('Please scan a leaf first');return;}speakPlantText(plantDiagnosisText(lastDiagnosis));}
+function speakPlantDiagnosis(){if(!lastDiagnosis){toast('Please scan a leaf first');return;}speakPlantText(plantDiagnosisText(lastDiagnosis)+' '+plantTreatmentSpeech(lastDiagnosis,lastDiagnosis.modelClass));}
 function stopPlantSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
 
+// Disease-specific guidance mapped to the exact 39-class model output.
+// No dose is hard-coded: product registration, label dose, PHI and REI vary by formulation and location.
+const plantTreatmentDB = {
+'Apple___Apple_scab':{organic:'Collect and compost or safely destroy fallen infected leaves; prune for airflow; avoid overhead irrigation. A biological product containing Bacillus subtilis may be used preventively only if labelled for apple.',chemical:'Indian apple IPM guidance lists protectant options such as mancozeb or captan and other registered fungicides for scab. Choose only a current CIBRC-approved apple + scab label.',apply:'Begin preventive protection at the locally advised growth stage; cover foliage evenly. Follow the exact pack dose, spray interval, maximum sprays and pre-harvest interval (PHI).',prevention:'Remove leaf litter, prune crowded branches, use tolerant varieties where available and monitor after wet weather.'},
+'Apple___Black_rot':{organic:'Prune and remove mummified fruit, dead twigs and cankered wood; sanitize pruning tools. No organic spray reliably cures established wood or fruit infections.',chemical:'Indian apple IPM documents list zineb for black rot management. Confirm the current product label explicitly lists apple and black rot before use.',apply:'Use only at the label rate and crop stage. Do not spray during unsuitable weather; observe PHI, re-entry interval and protective-equipment directions.',prevention:'Remove infected fruit and wood promptly, improve canopy airflow and avoid leaving diseased prunings in the orchard.'},
+'Apple___Cedar_apple_rust':{organic:'Remove nearby infected alternate-host junipers where practical and prune badly affected leaves only when appropriate. There is no dependable curative organic spray.',chemical:'A fungicide may be considered only if a current Indian label specifically lists apple cedar-apple rust; ask the local KVK/horticulture officer to verify the registered product.',apply:'Apply preventively at the locally recommended infection period only under verified label directions. Do not use a product merely because it controls another apple rust.',prevention:'Use resistant cultivars where available and monitor spring foliage and nearby alternate hosts.'},
+'Cherry___Powdery_mildew':{organic:'Prune crowded shoots, remove heavily infected leaves and avoid excess nitrogen. Sulphur-based products or biological products may be considered only when labelled for cherry and local conditions.',chemical:'Use a registered powdery-mildew fungicide only when its Indian label includes cherry; do not assume apple or grape registration also covers cherry.',apply:'Check temperature restrictions and crop label before sulphur or any fungicide; follow dose, interval, PHI and PPE exactly.',prevention:'Maintain airflow, avoid dense canopy growth and inspect young leaves regularly.'},
+'Corn___Cercospora_leaf_spot Gray_leaf_spot':{organic:'Use resistant hybrids, rotate away from maize and manage infected crop residue; maintain balanced nutrition and avoid prolonged leaf wetness.',chemical:'Fungicides with active ingredients such as azoxystrobin or pyraclostrobin are used for corn foliar diseases in some jurisdictions. In India, use only if the current CIBRC label explicitly lists maize and this disease.',apply:'Fungicide benefit depends on crop stage and disease pressure. Have a local agronomist assess the field and follow the Indian product label; no universal dose is safe.',prevention:'Rotate crops, manage residue, choose resistant hybrids and scout lower leaves before disease moves upward.'},
+'Corn___Common_rust':{organic:'Plant resistant hybrids and remove volunteer maize where feasible. Avoid unnecessary nitrogen excess and monitor the crop.',chemical:'A labelled maize fungicide may be justified only after field scouting and local advice. Azoxystrobin- or triazole-group products are used in some corn systems, but verify Indian maize + common-rust registration first.',apply:'Do not spray automatically from an image result. Follow local threshold advice and the exact label, including PHI and maximum applications.',prevention:'Choose resistant hybrids, scout regularly and manage volunteer maize.'},
+'Corn___Northern_Leaf_Blight':{organic:'Use resistant hybrids, rotate crops and incorporate or manage infected maize residue; avoid plant stress.',chemical:'Some corn programmes use registered strobilurin or triazole fungicides. Use an active ingredient only if CIBRC-approved for maize and northern leaf blight in India.',apply:'Timing is crop-stage and field-pressure dependent. Obtain local agronomy advice and follow the product label without extrapolating foreign rates.',prevention:'Rotate away from maize, manage residue and select locally adapted resistant hybrids.'},
+'Grape___Black_rot':{organic:'Remove and destroy mummified berries, infected clusters and diseased canes; open the canopy for airflow and avoid overhead irrigation.',chemical:'Use a grape-labelled fungicide only if its current Indian registration includes black rot. Do not assume a product registered for grape anthracnose or downy mildew controls black rot.',apply:'Protect susceptible growth during locally identified infection periods; follow label rate, interval, PHI and resistance-group rotation.',prevention:'Sanitize vines, remove mummies before the season and maintain an open canopy.'},
+'Grape___Esca_(Black_Measles)':{organic:'Prune in dry weather, remove severely affected wood and protect large pruning wounds with a locally recommended wound-protection method. No foliar spray cures Esca.',chemical:'There is no reliable curative foliar fungicide for established Esca/black measles. Avoid claims that a leaf spray will cure the trunk infection.',apply:'Mark affected vines and seek a grape specialist for trunk/cordon management; disinfect tools between vines.',prevention:'Use healthy planting material, minimize large pruning wounds and remove severely diseased wood safely.'},
+'Grape___Leaf_blight_(Isariopsis_Leaf_Spot)':{organic:'Remove infected leaves and prunings, improve air circulation and avoid prolonged leaf wetness. Use clean planting material.',chemical:'Only consider a grape fungicide if the current Indian label specifically lists Isariopsis leaf spot; a product for a different grape disease is not automatically suitable.',apply:'Confirm diagnosis and label crop-disease match with KVK/horticulture officer. Follow PHI, re-entry and resistance-management directions.',prevention:'Prune for airflow, remove infected debris and monitor after humid or rainy periods.'},
+'Orange___Haunglongbing_(Citrus_greening)':{organic:'There is no curative organic spray. Use certified disease-free nursery stock, remove confirmed infected trees/branches as advised and monitor citrus psyllid.',chemical:'No spray cures HLB. Psyllid-vector management may reduce spread, but use an insecticide only when the current Indian citrus-psyllid label and local advisory support it.',apply:'Have HLB confirmed by an expert because nutrient deficiencies can look similar. Do not use antibiotics or unlabelled trunk injections.',prevention:'Use certified planting material, control psyllid under local IPM advice, remove confirmed infected sources and disinfect tools.'},
+'Peach___Bacterial_spot':{organic:'Use disease-free nursery stock, prune for airflow, avoid overhead irrigation and remove badly infected fallen material. Copper-compatible protectants may reduce infection but can injure foliage.',chemical:'No spray reliably cures established bacterial infection. A copper-based protectant may be considered only if an Indian peach + bacterial-spot label exists and local experts recommend it.',apply:'Copper can cause phytotoxicity, especially in sensitive cultivars or unsuitable weather. Follow label restrictions and never mix products without label approval.',prevention:'Use tolerant varieties, clean planting material, sanitation and avoid working among wet plants.'},
+'Pepper,_bell___Bacterial_spot':{organic:'Use certified disease-free seed/transplants, rotate away from solanaceous crops, remove infected debris and avoid overhead irrigation. Biological seed/soil products are preventive support, not a cure.',chemical:'Copper-based protectants may suppress spread in some systems but do not cure infected tissue. Use only a current Indian label listing bell pepper and bacterial spot.',apply:'Confirm the diagnosis first. Follow label dose, crop stage, PHI and copper-use restrictions; avoid repeated unnecessary sprays.',prevention:'Use clean seed, sanitize trays/tools, rotate crops and reduce splash irrigation.'},
+'Potato___Early_blight':{organic:'Use healthy seed tubers, rotate crops, remove infected haulms/debris and maintain balanced nutrition and irrigation. Trichoderma seed/soil products may support preventive management when labelled.',chemical:'TNAU guidance describes protectant options including zineb or captan for potato early blight. Check current CIBRC registration for the exact potato + early-blight use before buying.',apply:'Start only after local confirmation and follow the current label for formulation, dose, interval, PHI and maximum sprays. Do not copy old web doses.',prevention:'Rotate crops, destroy infected residue, use healthy seed tubers and avoid plant stress.'},
+'Potato___Late_blight':{organic:'Use certified healthy seed tubers, remove volunteer potatoes and infected plants, improve drainage and destroy infected haulms as locally advised. No organic spray cures a severe outbreak.',chemical:'TNAU advisories list protectant fungicides such as mancozeb or zineb for potato late blight; other products may be registered. Verify current CIBRC potato + late-blight label.',apply:'Late blight can spread rapidly in wet weather. Seek prompt local advice and follow exact label dose, interval, PHI and resistance-management instructions.',prevention:'Use healthy seed, ensure drainage, avoid prolonged leaf wetness and remove infected crop residues.'},
+'Squash___Powdery_mildew':{organic:'Remove severely affected leaves where practical, improve spacing and airflow, and avoid excess nitrogen. Sulphur or biological products may be options only if labelled for the squash crop.',chemical:'Use a powdery-mildew fungicide only when the current Indian label lists the exact cucurbit crop and disease. Do not assume a label for another crop applies.',apply:'Check temperature and crop-sensitivity restrictions before sulphur. Follow label rate, interval, PHI and PPE.',prevention:'Use resistant varieties where available, maintain airflow and scout older leaves early.'},
+'Strawberry___Leaf_scorch':{organic:'Remove infected old leaves after harvest, reduce leaf wetness, use clean transplants and maintain field sanitation. Avoid moving infected leaves between beds.',chemical:'A fungicide is not a substitute for clean planting stock and sanitation. Use only a product with a current Indian strawberry + leaf-scorch label verified by local horticulture experts.',apply:'Confirm the disease because nutrient injury and other leaf spots can look similar. Follow the label and PHI exactly.',prevention:'Use disease-free transplants, remove infected debris and avoid overhead irrigation.'},
+'Tomato___Bacterial_spot':{organic:'Use disease-free seed/transplants, remove infected debris, rotate crops and avoid overhead irrigation. Copper protectants may have limited suppressive value and resistance can occur.',chemical:'TNAU describes bacterial leaf-spot management through clean seed and sanitation; any copper product must be currently labelled in India for tomato and this disease. Do not use antibiotics without an authorised local recommendation.',apply:'No product cures infected leaves. Follow only the approved label; observe PHI, PPE and restrictions, and avoid spraying in hot conditions if label warns of injury.',prevention:'Use clean seed, sanitize tools, rotate away from tomato/pepper and reduce rain-splash spread.'},
+'Tomato___Early_blight':{organic:'Remove infected lower leaves and crop debris, rotate away from solanaceous crops, use healthy seed and avoid water stress. Trichoderma seed treatment is a preventive option where labelled.',chemical:'TNAU tomato guidance lists options including mancozeb, azoxystrobin, iprodione and metiram for early blight. Verify the current CIBRC tomato + early-blight label for the exact formulation.',apply:'Apply only after field confirmation and as the current label directs. Do not use old internet doses; follow PHI, re-entry interval and resistance-group rotation.',prevention:'Rotate crops, remove infected debris, mulch to reduce soil splash and water at soil level.'},
+'Tomato___Late_blight':{organic:'Remove infected plants/debris, improve drainage and airflow, avoid overhead irrigation and monitor nearby crops. Severe late blight needs urgent local disease management.',chemical:'TNAU guidance lists cyazofamid, azoxystrobin, mancozeb and zineb options for tomato late blight. Verify current CIBRC registration for tomato + late blight before use.',apply:'Use only the registered formulation and label dose; observe PHI, PPE and resistance-management instructions. Do not mix fungicides unless the label allows it.',prevention:'Avoid prolonged leaf wetness, improve drainage, remove infected residues and scout during cool wet weather.'},
+'Tomato___Leaf_Mold':{organic:'Increase spacing and ventilation, prune lower crowded leaves, use resistant varieties and avoid wet foliage. Remove heavily affected leaves and dispose of them safely.',chemical:'A fungicide should be considered only if a current Indian tomato + leaf-mold label supports it; ask the local KVK for the registered active ingredient.',apply:'Confirm leaf mold rather than other leaf spots; follow label rate, PHI and resistance rotation. Avoid spraying solely from the model score.',prevention:'Use resistant varieties, reduce humidity in the canopy and avoid overhead irrigation.'},
+'Tomato___Septoria_leaf_spot':{organic:'Remove infected lower leaves and debris, rotate crops, mulch to reduce splash and water near the soil. Trichoderma seed treatment may be used preventively where labelled.',chemical:'TNAU guidance lists fluxapyroxad + pyraclostrobin for tomato Septoria leaf spot. Verify current CIBRC tomato + Septoria label and formulation before use.',apply:'Use only the label dose and interval; follow PHI, PPE and resistance-management directions. Do not apply a foreign-country rate.',prevention:'Rotate crops, remove infected debris, stake plants and avoid leaf wetness.'},
+'Tomato___Spider_mites Two-spotted_spider_mite':{organic:'Confirm mites with a hand lens, wash leaf undersides with water where practical, remove heavily infested leaves and conserve predatory mites. Neem-based products may help only if labelled for tomato and mites.',chemical:'This is a mite (arachnid), not a fungal disease. If infestation is confirmed, use a registered tomato miticide/acaricide recommended by local IPM staff; do not use a fungicide.',apply:'Check leaf undersides and confirm live mites before treatment. Follow the miticide label, PHI, re-entry interval and pollinator precautions.',prevention:'Avoid dust and water stress, monitor leaf undersides and conserve natural enemies.'},
+'Tomato___Target_Spot':{organic:'Remove infected debris, rotate crops, improve airflow and avoid overhead irrigation. Use healthy transplants and mulch to reduce splash.',chemical:'Use a fungicide only if the current Indian tomato + target-spot label explicitly lists the disease. Do not infer that early-blight registration covers target spot.',apply:'Have the disease confirmed; follow exact label dose, PHI, maximum applications and resistance-group rotation.',prevention:'Rotate crops, remove residue, maintain spacing and reduce leaf wetness.'},
+'Tomato___Tomato_Yellow_Leaf_Curl_Virus':{organic:'There is no curative organic spray. Remove confirmed infected plants as advised, use virus-free seedlings, insect-proof nursery netting and reflective mulch where suitable; conserve beneficial insects.',chemical:'No fungicide or foliar spray cures this virus. Whitefly management can reduce spread, but insecticide use must follow local IPM and a current tomato + whitefly label.',apply:'Confirm the virus and whitefly vector. Do not spray broad-spectrum insecticides indiscriminately; follow label and pollinator safety instructions.',prevention:'Use resistant varieties, healthy seedlings, weed-host sanitation and early whitefly monitoring.'},
+'Tomato___Tomato_mosaic_virus':{organic:'There is no curative spray. Remove infected plants, wash hands and disinfect tools, avoid tobacco contamination and use certified virus-free seed/transplants.',chemical:'No chemical or organic foliar spray cures Tomato mosaic virus. Do not waste money on fungicides or insecticides for this virus.',apply:'Remove infected plants carefully and prevent mechanical spread; use an appropriate tool-disinfection method recommended by local extension.',prevention:'Use resistant varieties and clean seed, disinfect tools and avoid handling plants after tobacco use without washing hands.'}
+};
+const plantTreatmentTranslations = {
+ kn: {
+  'Corn___Northern_Leaf_Blight': {
+   organic: 'ರೋಗ ನಿರೋಧಕ ಮೆಕ್ಕೆಜೋಳದ ತಳಿಗಳನ್ನು ಬಳಸಿ. ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ ಮತ್ತು ಸೋಂಕಿತ ಬೆಳೆ ಅವಶೇಷಗಳನ್ನು ಸರಿಯಾಗಿ ನಿರ್ವಹಿಸಿ. ಸಸ್ಯಗಳಿಗೆ ಒತ್ತಡ ಉಂಟಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.',
+   chemical: 'ಕೆಲವು ಮೆಕ್ಕೆಜೋಳದ ಬೆಳೆ ನಿರ್ವಹಣಾ ವಿಧಾನಗಳಲ್ಲಿ ಸ್ಟ್ರೋಬಿಲ್ಯುರಿನ್ ಅಥವಾ ಟ್ರೈಯಾಜೋಲ್ ಗುಂಪಿನ ಶಿಲೀಂಧ್ರನಾಶಕಗಳನ್ನು ಬಳಸುತ್ತಾರೆ. ಭಾರತದಲ್ಲಿ ಮೆಕ್ಕೆಜೋಳ ಮತ್ತು ಉತ್ತರ ಎಲೆ ಅಂಗಮಾರಿ ರೋಗಕ್ಕೆ ಪ್ರಸ್ತುತ CIB&RC ಅನುಮೋದಿತ ಲೇಬಲ್ ಇದ್ದರೆ ಮಾತ್ರ ಬಳಸಿ.',
+   apply: 'ಸಿಂಪಡಿಸುವ ಸಮಯವು ಬೆಳೆಯ ಹಂತ ಮತ್ತು ಹೊಲದಲ್ಲಿನ ರೋಗದ ತೀವ್ರತೆಯನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ. ಬೇರೆ ದೇಶಗಳ ಸಿಂಪಡಣೆ ಪ್ರಮಾಣವನ್ನು ಇಲ್ಲಿ ಬಳಸಬೇಡಿ; ಉತ್ಪನ್ನದ ಲೇಬಲ್ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ.',
+   prevention: 'ಮೆಕ್ಕೆಜೋಳವಲ್ಲದ ಬೆಳೆಗಳೊಂದಿಗೆ ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ, ಸೋಂಕಿತ ಅವಶೇಷಗಳನ್ನು ನಿರ್ವಹಿಸಿ ಮತ್ತು ಸ್ಥಳೀಯ ಪರಿಸ್ಥಿತಿಗೆ ಹೊಂದುವ ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.'
+  },
+  'Tomato___Late_blight': {
+   organic: 'ಸೋಂಕಿತ ಸಸ್ಯಗಳು ಮತ್ತು ಅವಶೇಷಗಳನ್ನು ತೆಗೆದುಹಾಕಿ. ಹೊಲದಲ್ಲಿ ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ, ಗಾಳಿಯ ಹರಿವನ್ನು ಹೆಚ್ಚಿಸಿ ಮತ್ತು ಮೇಲಿನಿಂದ ನೀರು ಸಿಂಪಡಿಸುವುದನ್ನು ತಪ್ಪಿಸಿ. ಹತ್ತಿರದ ಬೆಳೆಗಳನ್ನೂ ಗಮನಿಸಿ. ತೀವ್ರ ರೋಗಕ್ಕೆ ತಕ್ಷಣ ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.',
+   chemical: 'TNAU ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಟೊಮೆಟೊ ತಡ ಅಂಗಮಾರಿ ರೋಗಕ್ಕೆ ಸೈಯಾಜೋಫಮಿಡ್, ಅಜೋಕ್ಸಿಸ್ಟ್ರೋಬಿನ್, ಮ್ಯಾಂಕೋಜೆಬ್ ಮತ್ತು ಜೈನೆಬ್ ಮುಂತಾದ ಆಯ್ಕೆಗಳನ್ನು ಉಲ್ಲೇಖಿಸಲಾಗಿದೆ. ಬಳಸುವ ಮೊದಲು ಟೊಮೆಟೊ ಮತ್ತು ತಡ ಅಂಗಮಾರಿ ರೋಗಕ್ಕೆ ಪ್ರಸ್ತುತ CIB&RC ನೋಂದಣಿ ಹಾಗೂ ಲೇಬಲ್ ಇರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
+   apply: 'ಪ್ರಸ್ತುತ ನೋಂದಾಯಿತ ಉತ್ಪನ್ನದ ಲೇಬಲ್‌ನಲ್ಲಿರುವ ಪ್ರಮಾಣವನ್ನೇ ಅನುಸರಿಸಿ. ಕೊಯ್ಲಿಗೆ ಮುನ್ನ ಕಾಯುವ ಅವಧಿ (PHI), ವೈಯಕ್ತಿಕ ರಕ್ಷಣಾ ಸಾಧನಗಳು (PPE) ಮತ್ತು ಔಷಧಿ ಬದಲಾವಣೆ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ. ಲೇಬಲ್ ಅನುಮತಿಸದಿದ್ದರೆ ಔಷಧಿಗಳನ್ನು ಮಿಶ್ರಣ ಮಾಡಬೇಡಿ.',
+   prevention: 'ಎಲೆಗಳ ಮೇಲೆ ದೀರ್ಘಕಾಲ ತೇವ ಉಳಿಯದಂತೆ ನೋಡಿಕೊಳ್ಳಿ. ನೀರು ಹರಿದುಹೋಗುವ ವ್ಯವಸ್ಥೆ ಸುಧಾರಿಸಿ, ಸೋಂಕಿತ ಅವಶೇಷಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ತಂಪಾದ, ತೇವಾಂಶ ಹೆಚ್ಚಿರುವ ವಾತಾವರಣದಲ್ಲಿ ಬೆಳೆಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ.'
+  }
+ },
+ hi: {
+  'Corn___Northern_Leaf_Blight': {
+   organic: 'रोग-प्रतिरोधी मक्का संकर किस्मों का उपयोग करें। फसल चक्र अपनाएँ और संक्रमित मक्का अवशेषों का उचित प्रबंधन करें। पौधों को तनाव से बचाएँ।',
+   chemical: 'कुछ मक्का उत्पादन प्रणालियों में स्ट्रोबिल्यूरिन या ट्रायज़ोल समूह के फफूंदनाशकों का उपयोग किया जाता है। भारत में इनका उपयोग तभी करें जब वर्तमान CIB&RC लेबल में मक्का और उत्तरी पत्ती झुलसा रोग दोनों स्पष्ट रूप से दर्ज हों।',
+   apply: 'छिड़काव का समय फसल की अवस्था और खेत में रोग के स्तर पर निर्भर करता है। स्थानीय कृषि विशेषज्ञ से सलाह लें। दूसरे देशों की खुराक की नकल न करें और उत्पाद के लेबल का पालन करें।',
+   prevention: 'मक्का के अलावा दूसरी फसलों के साथ फसल चक्र अपनाएँ, संक्रमित अवशेषों का प्रबंधन करें और स्थानीय परिस्थितियों के अनुकूल प्रतिरोधी किस्में चुनें।'
+  },
+  'Tomato___Late_blight': {
+   organic: 'संक्रमित पौधों और अवशेषों को हटाएँ। खेत में जल निकासी और हवा का आवागमन बेहतर बनाएँ। ऊपर से पानी देने से बचें और आसपास की फसलों की निगरानी करें। गंभीर संक्रमण में तुरंत स्थानीय कृषि विशेषज्ञ से सलाह लें।',
+   chemical: 'TNAU मार्गदर्शन में टमाटर के पछेती झुलसा रोग के लिए सायाजोफामिड, एजॉक्सीस्ट्रोबिन, मैनकोजेब और ज़िनेब जैसे विकल्पों का उल्लेख है। उपयोग से पहले टमाटर और पछेती झुलसा रोग के लिए वर्तमान CIB&RC पंजीकरण और लेबल की पुष्टि करें।',
+   apply: 'केवल वर्तमान पंजीकृत उत्पाद के लेबल पर दी गई मात्रा का उपयोग करें। कटाई से पहले प्रतीक्षा अवधि (PHI), व्यक्तिगत सुरक्षा उपकरण (PPE) और प्रतिरोध प्रबंधन निर्देशों का पालन करें। लेबल अनुमति न दे तो दवाओं को न मिलाएँ।',
+   prevention: 'पत्तियों को लंबे समय तक गीला रहने से बचाएँ। जल निकासी सुधारें, संक्रमित अवशेष हटाएँ और ठंडे तथा नम मौसम में फसल की नियमित जाँच करें।'
+  }
+ }
+};
+const plantTreatmentLabels = {
+ en:{organic:'Organic / cultural management',chemical:'Chemical option (verify Indian label)',apply:'How to apply safely',prevention:'Prevention',noSpray:'No curative spray is available',disclaimer:'Never use a pesticide unless its current Indian label lists this crop and target disease or pest. Get the exact dose, spray interval and harvest waiting period from that product label.'},
+ kn:{organic:'ಸಾವಯವ / ಕೃಷಿ ನಿರ್ವಹಣೆ',chemical:'ರಾಸಾಯನಿಕ ಆಯ್ಕೆ (ಭಾರತೀಯ ಲೇಬಲ್ ಪರಿಶೀಲಿಸಿ)',apply:'ಸುರಕ್ಷಿತವಾಗಿ ಬಳಸುವ ವಿಧಾನ',prevention:'ತಡೆಗಟ್ಟುವಿಕೆ',noSpray:'ಗುಣಪಡಿಸುವ ಸಿಂಪಡಣೆ ಲಭ್ಯವಿಲ್ಲ',disclaimer:'ಪ್ರಸ್ತುತ ಭಾರತೀಯ ಉತ್ಪನ್ನದ ಲೇಬಲ್‌ನಲ್ಲಿ ಈ ಬೆಳೆ ಮತ್ತು ಗುರಿ ರೋಗ ಅಥವಾ ಕೀಟವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ನಮೂದಿಸದಿದ್ದರೆ ಕೀಟನಾಶಕ ಬಳಸಬೇಡಿ. ಸರಿಯಾದ ಪ್ರಮಾಣ, ಸಿಂಪಡಣೆ ನಡುವಿನ ಅವಧಿ ಮತ್ತು ಕೊಯ್ಲಿಗೆ ಮುನ್ನ ಕಾಯುವ ಅವಧಿಯನ್ನು ಉತ್ಪನ್ನದ ಲೇಬಲ್‌ನಿಂದಲೇ ಪರಿಶೀಲಿಸಿ.'},
+ hi:{organic:'जैविक / खेती प्रबंधन',chemical:'रासायनिक विकल्प (भारतीय लेबल जाँचें)',apply:'सुरक्षित उपयोग का तरीका',prevention:'बचाव',noSpray:'कोई उपचारात्मक स्प्रे उपलब्ध नहीं',disclaimer:'कीटनाशक का उपयोग तभी करें जब उसके वर्तमान भारतीय लेबल पर इस फसल और लक्षित रोग या कीट का स्पष्ट उल्लेख हो। सही मात्रा, छिड़काव का अंतराल और कटाई से पहले प्रतीक्षा अवधि उत्पाद के लेबल से ही जाँचें।'}
+};
+function plantTreatmentFor(d,label){
+ const key=d.modelClass||label||'';
+ if(/unable|review/i.test(d.disease||'')||/review/i.test(d.status||''))return {organic:'The model result is uncertain. Take clear photos of several leaves and get an in-field diagnosis before treatment.',chemical:'Do not spray any chemical based on this uncertain result.',apply:'Ask a local KVK/agriculture officer or plant pathologist to confirm the crop problem first.',prevention:'Keep tools clean, avoid moving wet plant material between plots and monitor the crop.'};
+ if(/healthy/i.test(key))return {healthy:true,organic:plantT('healthyTreatment'),chemical:plantT('healthyTreatment'),apply:'No disease spray is needed based on this model result. Continue monitoring and confirm any symptoms in the field.',prevention:plantT('preventionText')};
+ return plantTreatmentDB[key]||{organic:'Remove clearly diseased debris where appropriate, keep tools clean, reduce leaf wetness and seek a field diagnosis.',chemical:'No disease-specific chemical recommendation is available for this class yet. Ask a local KVK/agriculture officer to identify the disease and verify a current CIBRC crop + disease label.',apply:'Do not spray based only on an AI prediction. Never use a dose copied from another crop, country or formulation. Follow the product label, PHI, re-entry interval and PPE.',prevention:plantT('preventionText')};
+}
+function plantTreatmentLocalized(d,label){
+ const t=plantTreatmentFor(d,label);
+ // Resolve the model class from all available fields. This also handles saved
+ // diagnoses and language changes where the visible disease name is localized.
+ const candidates=[d.modelClass,label,d.crop&&d.disease?`${d.crop}___${d.disease}`:''];
+ const normalize=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const classKeys=Object.keys(plantTreatmentDB);
+ let matchedKey='';
+ for(const candidate of candidates){
+  const normalized=normalize(candidate);
+  if(!normalized)continue;
+  matchedKey=classKeys.find(key=>normalize(key)===normalized)||'';
+  if(matchedKey)break;
+ }
+ // Explicit fallback for the two classes with reviewed Kannada/Hindi text.
+ if(!matchedKey){
+  const combined=normalize(candidates.join(' '));
+  if(combined.includes('corn')&&combined.includes('northernleafblight'))matchedKey='Corn___Northern_Leaf_Blight';
+  if(combined.includes('tomato')&&combined.includes('lateblight'))matchedKey='Tomato___Late_blight';
+ }
+ const lang=String(plantLanguage||'en').slice(0,2);
+ const translated=plantTreatmentTranslations[lang]?.[matchedKey];
+ return translated ? {...t,...translated} : t;
+}
+
+function plantTreatmentSpeech(d,label){
+ const t=plantTreatmentLocalized(d,label);
+ const L=plantTreatmentLabels[String(plantLanguage||'en').slice(0,2)]||plantTreatmentLabels.en;
+ return [
+  L.organic+': '+t.organic,
+  L.chemical+': '+t.chemical,
+  L.apply+': '+t.apply,
+  L.prevention+': '+t.prevention
+ ].join('. ');
+}
+
 aiResultCard=function(d,label,data){
- const healthy=/healthy/i.test(d.disease||'');
+ const healthy=/healthy/i.test(d.modelClass||d.disease||'');
  const uncertain=/unable|review/i.test(d.disease||'')||/review/i.test(d.status||'');
  const crop=plantCropName(d.crop||'');
  const disease=plantDiseaseName(d.disease||label||'');
- const predictedLabel=`${crop} — ${disease}`;
+ const t=plantTreatmentLocalized(d,label);
+ const L=plantTreatmentLabels[String(plantLanguage||'en').slice(0,2)]||plantTreatmentLabels.en;
  const symptoms=uncertain?plantT('diseaseSymptoms'):healthy?plantT('healthySymptoms'):plantT('diseaseSymptoms');
  const cause=uncertain?plantT('diseaseCause'):healthy?plantT('healthyCause'):plantT('diseaseCause');
- const treatment=uncertain?plantT('diseaseTreatment'):healthy?plantT('healthyTreatment'):plantT('diseaseTreatment');
  return `<div class="result" style="padding-left:17px">
   <div class="row"><span class="pill">${plantT('result')}</span><span class="pill">${esc(crop)}</span></div>
   <h2 style="color:var(--green);margin-bottom:4px">${esc(disease)}</h2>
   <p class="muted">${plantT('confidence')}: ${Number(d.confidence)||0}% · ${esc(plantLocalizedSeverity(d))}</p>
   ${d.image?`<img src="${d.image}" alt="Scanned leaf" style="width:100%;height:145px;object-fit:cover;border-radius:12px;margin:10px 0">`:''}
-  <p><strong>${plantT('predicted')}:</strong> ${esc(predictedLabel)}</p>
-  <p><strong>${plantT('crop')}:</strong> ${esc(crop)}</p>
+  <p><strong>${plantT('predicted')}:</strong> ${esc(crop+' — '+disease)}</p>
   <p><strong>${plantT('status')}:</strong> ${esc(plantLocalizedStatus(d))}</p>
   ${Number.isFinite(Number(d.plantHealthScore))?`<p><strong>${plantT('score')}:</strong> ${Number(d.plantHealthScore)}/100</p>`:''}
   <p><strong>${plantT('processing')}:</strong> ${Number(d.processingTimeMs||0).toFixed(0)} ms</p>
   <p><strong>${plantT('browser')}:</strong> ${Number(d.totalBrowserSeconds||0).toFixed(2)} s</p>
   <p style="margin-top:12px"><strong>${plantT('symptoms')}</strong><br>${symptoms}</p>
   <p style="margin-top:12px"><strong>${plantT('causes')}</strong><br>${cause}</p>
-  <p style="margin-top:12px"><strong>${plantT('treatment')}</strong><br>${treatment}</p>
-  <p style="margin-top:12px"><strong>${plantT('prevention')}</strong><br>${plantT('preventionText')}</p>
-  <div class="notice" style="margin-top:14px">${plantT('disclaimer')}</div>
+  <section class="card" style="margin-top:16px;box-shadow:none;border-color:#cfe3d2">
+   <h3 style="margin-top:0">🌿 ${L.organic}</h3><p>${esc(t.organic)}</p>
+   <h3>🧪 ${L.chemical}</h3><p>${esc(t.chemical)}</p>
+   <h3>🛡️ ${L.apply}</h3><p>${esc(t.apply)}</p>
+   <h3>🌱 ${L.prevention}</h3><p>${esc(t.prevention)}</p>
+  </section>
+  <div class="notice" style="margin-top:14px">${plantT('disclaimer')} ${L.disclaimer}<br><a href="https://ppqs.gov.in/divisions/cib-rc" target="_blank" rel="noopener">Check CIB&amp;RC registration information</a> · <a href="https://agritech.tnau.ac.in/crop_protection/" target="_blank" rel="noopener">TNAU crop-protection guidance</a></div>
   <div class="row" style="margin-top:14px"><button class="primary" onclick="speakPlantDiagnosis()">${plantT('listen')}</button><button class="secondary" onclick="stopPlantSpeech()">${plantT('stop')}</button><button class="secondary" onclick="go('history')">${plantT('history')}</button></div>
  </div>`;
 };
