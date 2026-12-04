@@ -9,10 +9,14 @@ from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
+import edge_tts
+
 from PIL import Image, UnidentifiedImageError
 
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from pydantic import BaseModel, Field
 
 
 # ==========================================
@@ -44,13 +48,25 @@ ALLOWED_TYPES = {
 
 
 # ==========================================
+# KANNADA TEXT-TO-SPEECH REQUEST MODEL
+# ==========================================
+
+class SpeechRequest(BaseModel):
+
+    text: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+
+# ==========================================
 # FASTAPI APPLICATION
 # ==========================================
 
 app = FastAPI(
     title="AI-Powered Plant Health Analytics API",
-    description="MobileNetV2 based multi-class plant disease screening API",
-    version="2.0.0"
+    description="MobileNetV2 based multi-class plant disease screening API with Kannada text-to-speech",
+    version="2.1.0"
 )
 
 app.add_middleware(
@@ -138,9 +154,10 @@ def root():
 
     return {
         "message": "AI-Powered Plant Health Analytics API",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "model_loaded": model is not None,
-        "classes": len(class_names)
+        "classes": len(class_names),
+        "kannada_voice": True
     }
 
 
@@ -430,3 +447,71 @@ def model_info():
         "confidence_threshold": CONFIDENCE_THRESHOLD,
         "maximum_image_size_mb": 5
     }
+
+
+# ==========================================
+# KANNADA TEXT-TO-SPEECH API
+# ==========================================
+
+@app.post("/speak")
+async def speak_kannada(request: SpeechRequest):
+
+    text = request.text.strip()
+
+    if not text:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Speech text cannot be empty."
+        )
+
+    try:
+
+        audio_buffer = io.BytesIO()
+
+        communicate = edge_tts.Communicate(
+            text,
+            "kn-IN-SapnaNeural"
+        )
+
+        async for chunk in communicate.stream():
+
+            if chunk["type"] == "audio":
+
+                audio_buffer.write(chunk["data"])
+
+        audio_data = audio_buffer.getvalue()
+
+        if not audio_data:
+
+            raise HTTPException(
+                status_code=502,
+                detail="Kannada audio generation failed."
+            )
+
+        logger.info(
+            "Kannada speech generated successfully."
+        )
+
+        return Response(
+            content=audio_data,
+            media_type="audio/mpeg",
+            headers={
+                "Cache-Control": "no-store"
+            }
+        )
+
+    except HTTPException:
+
+        raise
+
+    except Exception:
+
+        logger.exception(
+            "Kannada speech generation failed."
+        )
+
+        raise HTTPException(
+            status_code=502,
+            detail="Kannada speech service is temporarily unavailable."
+        )
